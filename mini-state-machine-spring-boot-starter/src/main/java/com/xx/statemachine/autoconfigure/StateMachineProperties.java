@@ -11,13 +11,8 @@ import org.springframework.boot.context.properties.ConfigurationProperties;
 public class StateMachineProperties {
 
     /**
-     * 是否开启详细日志（调试模式）
+     * 是否自动将状态转换结果发布为 Spring ApplicationEvent
+     * 开启后业务方可直接用 @EventListener(StateTransitionEvent.class) 监听，无需实现监听器接口
      */
-    private boolean verboseLog = false;
-
-    /**
-     * 未找到转换规则时是否抛出异常（默认 true）
-     * 设为 false 时，无匹配规则将静默返回当前状态
-     */
-    private boolean throwExceptionOnNotFound = true;
+    private boolean enableSpringEvents = false;
 }

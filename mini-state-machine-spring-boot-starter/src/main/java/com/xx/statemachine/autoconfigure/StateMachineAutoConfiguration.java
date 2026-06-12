@@ -1,26 +1,41 @@
 package com.xx.statemachine.autoconfigure;
 
-import com.xx.statemachine.builder.StateMachineBuilder;
+import com.xx.statemachine.processor.StateMachinePostProcessor;
+import com.xx.statemachine.registry.StateMachineRegistry;
 import org.springframework.boot.autoconfigure.AutoConfiguration;
 import org.springframework.boot.autoconfigure.condition.ConditionalOnMissingBean;
 import org.springframework.boot.context.properties.EnableConfigurationProperties;
+import org.springframework.context.ApplicationContext;
+import org.springframework.context.ApplicationEventPublisher;
 import org.springframework.context.annotation.Bean;
 
 /**
- * mini-state-machine Spring Boot 自动配置类
+ * mini-state-machine Spring Boot 自动配置
+ * <p>
+ * 引入 starter 后自动完成：
+ * <ol>
+ *   <li>注册 {@link StateMachineRegistry} Bean</li>
+ *   <li>注册 {@link StateMachinePostProcessor}，扫描所有 {@code @StateMachines} Bean，
+ *       自动调用 init()、绑定监听器并注册到 Registry</li>
+ * </ol>
  */
 @AutoConfiguration
 @EnableConfigurationProperties(StateMachineProperties.class)
 public class StateMachineAutoConfiguration {
 
-    /**
-     * 提供默认的 StateMachineBuilder Bean（如用户未自定义则注入此默认实例）
-     * 业务方通常直接通过 StateMachineBuilder.builder() 静态方法构建，
-     * 此 Bean 仅作为通用扩展入口，方便框架层统一注入配置。
-     */
     @Bean
     @ConditionalOnMissingBean
-    public StateMachineBuilderFactory stateMachineBuilderFactory(StateMachineProperties properties) {
-        return new StateMachineBuilderFactory(properties);
+    public StateMachineRegistry stateMachineRegistry() {
+        return new StateMachineRegistry();
+    }
+
+    @Bean
+    @ConditionalOnMissingBean
+    public StateMachinePostProcessor stateMachinePostProcessor(
+            ApplicationContext applicationContext,
+            ApplicationEventPublisher eventPublisher,
+            StateMachineRegistry registry,
+            StateMachineProperties properties) {
+        return new StateMachinePostProcessor(applicationContext, eventPublisher, registry, properties);
     }
 }

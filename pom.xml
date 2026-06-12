@@ -38,6 +38,8 @@
         <slf4j.version>2.0.13</slf4j.version>
         <junit.version>5.10.2</junit.version>
         <mockito.version>5.11.0</mockito.version>
+        <!-- Hutool -->
+        <hutool.version>5.8.29</hutool.version>
     </properties>
 
     <dependencyManagement>
@@ -87,6 +89,13 @@
                 <artifactId>mockito-core</artifactId>
                 <version>${mockito.version}</version>
                 <scope>test</scope>
+            </dependency>
+
+            <!-- Hutool（全量包，覆盖字符串/集合/IO/加密/Bean/日期等所有工具） -->
+            <dependency>
+                <groupId>cn.hutool</groupId>
+                <artifactId>hutool-all</artifactId>
+                <version>${hutool.version}</version>
             </dependency>
         </dependencies>
     </dependencyManagement>
